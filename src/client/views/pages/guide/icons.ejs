@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../../layout/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../../layout/header.ejs') %>
+
+    <main class="container py-4">
+      <section class="ds-hero">
+        <h1 class="ds-hero__title">Icons Guide</h1>
+        <p class="ds-hero__desc">
+          Auto-generated from <span class="badge text-bg-secondary"><%= source || 'src/client/scss/icons/_icons.scss' %></span>
+          <% if (generatedAt) { %>
+            <span style="margin-left: 8px;">Generated <%= new Date(generatedAt).toLocaleString() %></span>
+          <% } %>
+        </p>
+
+        <% if (!icons || icons.length === 0) { %>
+          <div class="ds-flash">No icons found. Run <span style="font-family: var(--ds-font-mono);">pnpm icons:json</span> (or <span style="font-family: var(--ds-font-mono);">pnpm gen</span>).</div>
+        <% } %>
+      </section>
+
+      <section class="ds-grid">
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">How To Use</h2></div>
+          <div class="ds-card__bd">
+            <div style="display:grid; gap: 10px;">
+              <div>
+                <div style="font-family: var(--ds-font-mono); font-size: 12px; color: var(--ds-muted);">Register</div>
+                <pre class="ds-code">@include icon.ds-register-icon("name", "&lt;svg ...&gt;...&lt;/svg&gt;");</pre>
+              </div>
+              <div>
+                <div style="font-family: var(--ds-font-mono); font-size: 12px; color: var(--ds-muted);">Use (mask, single-color)</div>
+                <pre class="ds-code">@include icon.ds-icon("name", 16px, currentColor);</pre>
+              </div>
+              <div>
+                <div style="font-family: var(--ds-font-mono); font-size: 12px; color: var(--ds-muted);">Use (background-image, multi-color)</div>
+                <pre class="ds-code">@include icon.ds-icon-bg("name", 16px);</pre>
+              </div>
+              <div>
+                <div style="font-family: var(--ds-font-mono); font-size: 12px; color: var(--ds-muted);">Functions</div>
+                <pre class="ds-code">icon.ds-icon-url("name")  // returns url("data:image/svg+xml,...")</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">Browse</h2></div>
+          <div class="ds-card__bd">
+            <div class="ds-field">
+              <label class="ds-field__label" for="icon-search">Search</label>
+              <input id="icon-search" class="form-control" type="text" placeholder="Type an icon name..." data-icon-search autocomplete="off" />
+            </div>
+            <div style="height: 12px;"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap: 10px;">
+              <div style="color: var(--ds-muted); font-size: 12px;">Total: <span data-icon-count><%= icons.length %></span></div>
+              <button class="btn btn-outline-secondary btn-sm" type="button" data-icon-clear>Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="height: 16px;"></section>
+
+      <section class="ds-card">
+        <div class="ds-card__hd">
+          <h2 class="ds-card__title">Icons</h2>
+          <span class="badge text-bg-secondary"><%= icons.length %></span>
+        </div>
+        <div class="ds-card__bd">
+          <div class="ds-icon-grid" data-icon-grid>
+            <% icons.forEach(function(i) { %>
+              <div class="ds-icon-item" data-icon-item data-icon-name="<%= i.name %>">
+                <div class="ds-icon-preview" style="--icon-url: url('<%= i.dataUri %>');"></div>
+                <div class="ds-icon-meta">
+                  <div class="ds-icon-name"><%= i.name %></div>
+                  <div class="ds-icon-actions">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" data-copy="<%= i.name %>">Copy name</button>
+                    <button class="btn btn-outline-secondary btn-sm" type="button" data-copy="@include icon.ds-icon('<%= i.name %>', 16px, currentColor);">Copy SCSS</button>
+                  </div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../../layout/footer.ejs') %>
+  </body>
+</html>

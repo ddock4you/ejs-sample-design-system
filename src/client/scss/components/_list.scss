@@ -1,0 +1,53 @@
+.ds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ds-item {
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--ds-surface-2) 60%, transparent);
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.ds-item__title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ds-item__title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-item__meta {
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+
+.ds-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.ds-row > * {
+  flex: 1;
+}
+
+.ds-flash {
+  border: 1px solid color-mix(in oklab, var(--ds-danger-base, #e90000) 44%, var(--ds-line));
+  background: color-mix(in oklab, var(--ds-danger-base, #e90000) 12%, transparent);
+  color: var(--ds-text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 10px 0 0;
+}

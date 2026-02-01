@@ -1,0 +1,59 @@
+@use "../abstracts/ds" as ds;
+
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--ds-line);
+  background: color-mix(in oklab, var(--ds-surface-2) 82%, transparent);
+  color: var(--ds-text);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--ds-font-mono);
+  line-height: 1;
+  text-decoration: none;
+
+  @include ds.ds-props((
+    padding: ds.sem-number(padding, 12),
+    border-radius: ds.sem-number(radius, 12)
+  ));
+}
+
+.ds-btn:hover {
+  background: color-mix(in oklab, var(--ds-surface-2) 92%, transparent);
+}
+
+.ds-btn:active {
+  transform: translateY(1px);
+}
+
+.ds-btn--sm {
+  @include ds.ds-props((
+    padding: ds.sem-number(padding, 8),
+    border-radius: ds.sem-number(radius, 12)
+  ));
+  font-size: 12px;
+}
+
+.ds-btn--primary {
+  border-color: color-mix(in oklab, var(--ds-brand-dark, #002d80) 55%, var(--ds-line));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--ds-brand-base, #0052e9) 26%, transparent),
+    color-mix(in oklab, var(--ds-brand-base, #0052e9) 10%, transparent)
+  );
+}
+
+.ds-btn--danger {
+  border-color: color-mix(in oklab, var(--ds-danger-base, #e90000) 55%, var(--ds-line));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--ds-danger-base, #e90000) 18%, transparent),
+    color-mix(in oklab, var(--ds-danger-base, #e90000) 8%, transparent)
+  );
+}
+
+.ds-btn--ghost {
+  background: transparent;
+}

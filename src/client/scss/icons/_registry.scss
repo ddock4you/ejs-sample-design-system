@@ -1,0 +1,93 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+
+$ds-icons: () !default;
+
+@function _ds-replace-all($s, $search, $replace) {
+  $idx: string.index($s, $search);
+  @if $idx == null {
+    @return $s;
+  }
+
+  $before: "";
+  @if $idx > 1 {
+    $before: string.slice($s, 1, $idx - 1);
+  }
+
+  $after: string.slice($s, $idx + string.length($search));
+  @return _ds-replace-all("#{$before}#{$replace}#{$after}", $search, $replace);
+}
+
+@function ds-icon-encode($svg) {
+  $s: $svg;
+
+  // Normalize quotes first.
+  $s: _ds-replace-all($s, '"', "'");
+
+  // Percent-encode critical characters.
+  $s: _ds-replace-all($s, "%", "%25");
+  $s: _ds-replace-all($s, "#", "%23");
+  $s: _ds-replace-all($s, "<", "%3C");
+  $s: _ds-replace-all($s, ">", "%3E");
+  $s: _ds-replace-all($s, "{", "%7B");
+  $s: _ds-replace-all($s, "}", "%7D");
+  $s: _ds-replace-all($s, "|", "%7C");
+  $s: _ds-replace-all($s, "^", "%5E");
+  $s: _ds-replace-all($s, "`", "%60");
+  $s: _ds-replace-all($s, "@", "%40");
+  $s: _ds-replace-all($s, "&", "%26");
+  $s: _ds-replace-all($s, "?", "%3F");
+  $s: _ds-replace-all($s, "=", "%3D");
+  $s: _ds-replace-all($s, " ", "%20");
+
+  @return $s;
+}
+
+@mixin ds-register-icon($name, $svg) {
+  @if meta.type-of($name) != "string" {
+    @error "ds-register-icon(): $name must be a string";
+  }
+  @if meta.type-of($svg) != "string" {
+    @error "ds-register-icon(): $svg must be a string";
+  }
+
+  $ds-icons: map.set($ds-icons, $name, $svg) !global;
+}
+
+@function ds-icon-url($name) {
+  $svg: map.get($ds-icons, $name);
+  @if $svg == null {
+    @error "Unknown icon: #{$name}";
+  }
+  $encoded: ds-icon-encode($svg);
+  // NOTE: data URIs require a comma before the payload.
+  @return url("data:image/svg+xml,#{$encoded}");
+}
+
+// Single-color icon via CSS mask (recommended).
+@mixin ds-icon($name, $size: 1em, $color: currentColor) {
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background-color: $color;
+  -webkit-mask-image: ds-icon-url($name);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-image: ds-icon-url($name);
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
+
+// Multicolor icon via background-image.
+@mixin ds-icon-bg($name, $size: 1em) {
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background-image: ds-icon-url($name);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}

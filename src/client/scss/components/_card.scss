@@ -1,0 +1,31 @@
+@use "../abstracts/ds" as ds;
+
+.ds-card {
+  border: 1px solid var(--ds-line);
+  background: color-mix(in oklab, var(--ds-surface-2) 80%, transparent);
+  box-shadow: var(--ds-shadow-md);
+  overflow: hidden;
+  @include ds.ds-prop(border-radius, ds.sem-number(radius, 16));
+}
+
+.ds-card__hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--ds-line);
+  padding: 14px 16px;
+}
+
+.ds-card__title {
+  margin: 0;
+  font-family: var(--ds-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--ds-text) 86%, transparent);
+}
+
+.ds-card__bd {
+  padding: 16px;
+}

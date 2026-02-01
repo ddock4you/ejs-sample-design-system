@@ -1,0 +1,34 @@
+<%
+  const variant = typeof locals.variant === 'string' ? locals.variant : '';
+  const size = typeof locals.size === 'string' ? locals.size : '';
+  const label = typeof locals.label === 'string' ? locals.label : '';
+
+  const mapVariant = (v) => {
+    switch (v) {
+      case 'primary': return 'btn-primary';
+      case 'danger': return 'btn-danger';
+      case 'ghost': return 'btn-outline-secondary';
+      default: return 'btn-outline-secondary';
+    }
+  };
+
+  const mapSize = (s) => {
+    switch (s) {
+      case 'sm': return 'btn-sm';
+      case 'lg': return 'btn-lg';
+      default: return '';
+    }
+  };
+
+  const classes = [
+    'btn',
+    mapVariant(variant),
+    mapSize(size)
+  ].filter(Boolean).join(' ');
+%>
+
+<% if (typeof locals.href === 'string' && locals.href) { %>
+  <a class="<%= classes %>" href="<%= locals.href %>"<% if (locals.target) { %> target="<%= locals.target %>"<% } %><% if (locals.rel) { %> rel="<%= locals.rel %>"<% } %>><%= label %></a>
+<% } else { %>
+  <button class="<%= classes %>" type="<%= typeof locals.type === 'string' ? locals.type : 'button' %>"<% if (locals.confirm) { %> data-confirm="<%= locals.confirm %>"<% } %>><%= label %></button>
+<% } %>

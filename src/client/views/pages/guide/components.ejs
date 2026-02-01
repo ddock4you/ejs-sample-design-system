@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../../layout/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../../layout/header.ejs') %>
+
+    <main class="container py-4">
+      <section class="ds-hero">
+        <h1 class="ds-hero__title">Components Guide</h1>
+        <p class="ds-hero__desc">
+          Auto-generated from <span class="badge text-bg-secondary"><%= source || 'src/client/views/components/*.ejs' %></span>
+          <% if (generatedAt) { %>
+            <span style="margin-left: 8px;">Generated <%= new Date(generatedAt).toLocaleString() %></span>
+          <% } %>
+        </p>
+
+        <% if (!components || components.length === 0) { %>
+          <div class="ds-flash">No components found. Run <span style="font-family: var(--ds-font-mono);">pnpm components:json</span> (or <span style="font-family: var(--ds-font-mono);">pnpm gen</span>).</div>
+        <% } %>
+      </section>
+
+      <section class="ds-grid">
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">Browse</h2></div>
+          <div class="ds-card__bd">
+            <div class="ds-field">
+              <label class="ds-field__label" for="component-search">Search</label>
+              <input id="component-search" class="form-control" type="text" placeholder="Type a component name..." data-component-search autocomplete="off" />
+            </div>
+            <div style="height: 12px;"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap: 10px;">
+              <div style="color: var(--ds-muted); font-size: 12px;">Total: <span data-component-count><%= components.length %></span></div>
+              <button class="btn btn-outline-secondary btn-sm" type="button" data-component-clear>Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">Notes</h2></div>
+          <div class="ds-card__bd">
+            <div style="color: var(--ds-muted); font-size: 13px;">
+              These previews render the real EJS components from <span class="badge text-bg-secondary">views/components</span>.
+              Example cases are generated automatically; add overrides in <span class="badge text-bg-secondary">src/client/guide/components.cases.json</span> if needed.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="height: 16px;"></section>
+
+      <section class="ds-components" data-components-grid>
+        <% components.forEach(function(c) { %>
+          <div class="ds-card ds-component" data-component-item data-component-name="<%= c.name %>">
+            <div class="ds-card__hd">
+              <h2 class="ds-card__title"><%= c.name %></h2>
+              <span class="badge text-bg-secondary"><%= c.examples.length %></span>
+            </div>
+            <div class="ds-card__bd">
+              <div class="ds-component__examples">
+                <% c.examples.forEach(function(ex) { %>
+                  <div class="ds-component__example">
+                    <div class="ds-component__row">
+                      <div class="ds-component__label"><%= ex.title %></div>
+                      <button class="btn btn-outline-secondary btn-sm" type="button" data-copy-from="#snippet-<%= ex.id %>">Copy include</button>
+                    </div>
+                    <div class="ds-component__preview">
+                      <%- include('../../components/' + c.name + '.ejs', ex.props) %>
+                    </div>
+                    <pre class="ds-code" id="snippet-<%= ex.id %>"><%= ex.copy %></pre>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </section>
+    </main>
+
+    <%- include('../../layout/footer.ejs') %>
+  </body>
+</html>

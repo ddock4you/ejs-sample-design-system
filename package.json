@@ -1,0 +1,40 @@
+{
+  "name": "ejs-sample-design-system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/server/server.js",
+  "scripts": {
+    "dev": "concurrently -n client,scss,server -c yellow,magenta,cyan \"pnpm dev:client\" \"pnpm dev:scss\" \"pnpm dev:server\"",
+    "dev:server": "ts-node-dev --respawn --transpile-only src/server/server.ts",
+    "dev:client": "tsc -p tsconfig.client.json --watch",
+    "tokens:scss": "node src/client/scripts/tokens-to-scss.cjs",
+    "icons:json": "node src/client/scripts/icons-to-json.cjs",
+    "components:json": "node src/client/scripts/components-to-json.cjs",
+    "gen": "pnpm tokens:scss && pnpm icons:json && pnpm components:json",
+    "dev:scss": "pnpm gen && sass --load-path=node_modules --quiet-deps --silence-deprecation=import --watch src/client/scss/app.scss:src/public/css/app.css",
+    "build": "pnpm build:scss && pnpm build:client && pnpm build:server",
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "tsc -p tsconfig.client.json",
+    "build:scss": "pnpm gen && sass --load-path=node_modules --quiet-deps --silence-deprecation=import src/client/scss/app.scss src/public/css/app.css --no-source-map",
+    "start": "node dist/server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.2",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.10.5",
+    "bootstrap": "^5.3.8",
+    "concurrently": "^9.1.2",
+    "sass": "^1.77.8",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.7.3"
+  }
+}

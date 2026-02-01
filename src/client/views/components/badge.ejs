@@ -1,0 +1,14 @@
+<%
+  const tone = typeof locals.tone === 'string' ? locals.tone : '';
+  const label = typeof locals.label === 'string' ? locals.label : '';
+  const mapTone = (t) => {
+    switch (t) {
+      case 'ok': return 'text-bg-success';
+      case 'open': return 'text-bg-warning';
+      default: return 'text-bg-secondary';
+    }
+  };
+  const classes = ['badge', mapTone(tone)].filter(Boolean).join(' ');
+%>
+
+<span class="<%= classes %>"><%= label %></span>

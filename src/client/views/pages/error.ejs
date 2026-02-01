@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../layout/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../layout/header.ejs') %>
+
+    <main class="container py-4">
+      <section class="ds-hero">
+        <h1 class="ds-hero__title"><%= status %> <%= title %></h1>
+        <p class="ds-hero__desc"><%= message %></p>
+      </section>
+
+      <section class="ds-grid">
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">Navigate</h2></div>
+          <div class="ds-card__bd">
+            <div class="ds-row">
+              <%- include('../components/button.ejs', { href: '/', label: 'Home', variant: 'primary' }) %>
+              <%- include('../components/button.ejs', { href: '/todos', label: 'Todos' }) %>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+  </body>
+</html>

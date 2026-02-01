@@ -1,0 +1,40 @@
+// Bootstrap runtime overrides via CSS variables.
+// This avoids feeding CSS variables into Bootstrap Sass color functions.
+
+:root {
+  --bs-body-font-family: var(--ds-font-sans);
+  --bs-font-sans-serif: var(--ds-font-sans);
+  --bs-font-monospace: var(--ds-font-mono);
+
+  --bs-body-bg: var(--ds-surface);
+  --bs-body-color: var(--ds-text);
+  --bs-border-color: var(--ds-line);
+
+  // Surfaces
+  --bs-card-bg: var(--ds-surface-2);
+  --bs-body-bg-rgb: 0, 0, 0; /* fallback; Bootstrap will still set defaults */
+}
+
+// Ensure Bootstrap theme colors follow our theme toggle.
+[data-theme="light"] {
+  --bs-body-bg: var(--ds-surface);
+  --bs-body-color: var(--ds-text);
+  --bs-secondary-color: rgba(21, 21, 21, 0.70);
+  --bs-tertiary-color: rgba(21, 21, 21, 0.55);
+  --bs-secondary-bg: var(--ds-surface-2);
+  --bs-tertiary-bg: #ffffff;
+  --bs-border-color: var(--ds-line);
+  --bs-card-bg: var(--ds-surface-2);
+}
+
+[data-theme="dark"] {
+  --bs-body-bg: var(--ds-surface);
+  --bs-body-color: var(--ds-text);
+  --bs-secondary-color: rgba(255, 255, 255, 0.72);
+  --bs-tertiary-color: rgba(255, 255, 255, 0.58);
+  --bs-secondary-bg: var(--ds-surface-2);
+  --bs-tertiary-bg: color-mix(in oklab, var(--ds-surface-2) 92%, white);
+  --bs-border-color: var(--ds-line);
+  --bs-card-bg: var(--ds-surface-2);
+}
+

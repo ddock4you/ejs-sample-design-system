@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../../layout/head.ejs') %>
+  </head>
+  <body>
+    <%- include('../../layout/header.ejs') %>
+
+    <main class="container py-4">
+      <section class="ds-hero">
+        <h1 class="ds-hero__title">Todos</h1>
+        <p class="ds-hero__desc">Create, view, edit, and delete. Data is in-memory for now.</p>
+        <% if (typeof error === 'string' && error) { %>
+          <div class="ds-flash"><%= error %></div>
+        <% } %>
+      </section>
+
+      <section class="ds-grid">
+        <div class="ds-card">
+          <div class="ds-card__hd"><h2 class="ds-card__title">Create</h2></div>
+          <div class="ds-card__bd">
+            <form method="post" action="/todos">
+              <div class="ds-row">
+                <input class="form-control" type="text" name="title" placeholder="Add a todo (max 80 chars)" maxlength="80" autocomplete="off" />
+                <%- include('../../components/button.ejs', { label: 'Add', variant: 'primary', type: 'submit' }) %>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card__hd">
+            <h2 class="ds-card__title">List</h2>
+            <%- include('../../components/badge.ejs', { label: `${todos.length} items` }) %>
+          </div>
+          <div class="ds-card__bd">
+            <% if (todos.length === 0) { %>
+              <div style="color: var(--ds-muted);">No todos yet. Add one.</div>
+            <% } %>
+            <div class="ds-list">
+              <% todos.forEach(function(t) { %>
+                <div class="ds-item">
+                  <a class="ds-item__title" href="/todos/<%= t.id %>">
+                    <b><%= t.title %></b>
+                    <div class="ds-item__meta">Updated <%= new Date(t.updatedAt).toLocaleString() %></div>
+                  </a>
+                <div class="ds-row" style="flex: 0 0 auto;">
+                  <% if (t.done) { %>
+                      <%- include('../../components/badge.ejs', { label: 'done', tone: 'ok' }) %>
+                    <% } else { %>
+                      <%- include('../../components/badge.ejs', { label: 'open', tone: 'open' }) %>
+                    <% } %>
+                    <%- include('../../components/button.ejs', { href: `/todos/${t.id}/edit`, label: 'Edit' }) %>
+                    <form method="post" action="/todos/<%= t.id %>/delete" style="margin:0;">
+                      <%- include('../../components/button.ejs', { label: 'Delete', variant: 'danger', type: 'submit', confirm: 'Delete this todo?' }) %>
+                    </form>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../../layout/footer.ejs') %>
+  </body>
+</html>

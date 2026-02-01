@@ -1,0 +1,80 @@
+@use "../abstracts/ds" as ds;
+
+:root {
+  --ds-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.10);
+  --ds-shadow-md: 0 2px 0 rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ds-text);
+  background:
+    radial-gradient(800px 520px at 10% 0%, rgba(0, 82, 233, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(235, 200, 0, 0.10), transparent 62%),
+    radial-gradient(900px 700px at 65% 100%, rgba(0, 137, 62, 0.07), transparent 56%),
+    linear-gradient(180deg, var(--ds-surface) 0%, color-mix(in oklab, var(--ds-surface) 88%, black) 100%);
+  font-family: var(--ds-font-sans);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-container {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.ds-page {
+  padding: 28px 0 48px;
+}
+
+.ds-hero {
+  padding: 14px 0 18px;
+}
+
+.ds-hero__title {
+  margin: 0;
+  font-family: var(--ds-font-mono);
+  letter-spacing: -0.02em;
+  font-size: clamp(24px, 3.8vw, 42px);
+}
+
+.ds-hero__desc {
+  margin: 10px 0 0;
+  color: var(--ds-muted);
+  max-width: 76ch;
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  padding: 12px 0 0;
+}
+
+@media (max-width: 880px) {
+  .ds-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ds-code {
+  margin: 6px 0 0;
+  padding: 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--ds-surface-2) 70%, transparent);
+  color: var(--ds-text);
+  overflow: auto;
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+}

@@ -1,0 +1,165 @@
+@use "sass:map";
+@use "sass:list";
+@use "sass:meta";
+
+@use "./_responsive-maps" as tokens;
+
+// Deep map get: ds-get($map, a, b, c)
+@function ds-get($m, $keys...) {
+  $cur: $m;
+  @each $k in $keys {
+    @if meta.type-of($cur) != "map" {
+      @return null;
+    }
+    $cur: map.get($cur, $k);
+  }
+  @return $cur;
+}
+
+// Breakpoints are derived from $semantic-number.breakpoint.min-width.
+// Expected shape: (base: <len>, md: <len>, lg: <len> ...)
+$ds-breakpoint-order: (sm, md, lg, xl);
+
+@function ds-breakpoints($order: $ds-breakpoint-order) {
+  $min: ds-get(tokens.$semantic-number, breakpoint, min-width);
+  @if meta.type-of($min) != "map" {
+    @return ();
+  }
+
+  $out: ();
+
+  // Add known keys in desired order.
+  @each $k in $order {
+    @if $k != base and map.has-key($min, $k) {
+      $out: map.set($out, $k, map.get($min, $k));
+    }
+  }
+
+  // Add any other keys (excluding base) deterministically.
+  @each $k, $v in $min {
+    @if $k != base and not map.has-key($out, $k) {
+      $out: map.set($out, $k, $v);
+    }
+  }
+
+  @return $out;
+}
+
+$ds-breakpoints: ds-breakpoints();
+
+@function ds-bp($bp) {
+  @return map.get($ds-breakpoints, $bp);
+}
+
+@mixin ds-up($bp) {
+  $min: ds-bp($bp);
+  @if $min == null {
+    @error "Unknown breakpoint: #{$bp}";
+  }
+  @media (min-width: $min) {
+    @content;
+  }
+}
+
+// Alias for readability.
+@mixin ds-at($bp) {
+  @include ds-up($bp) {
+    @content;
+  }
+}
+
+// Apply a property where $value can be a scalar or a responsive map
+// shaped like: (base: <val>, md: <val>, lg: <val> ...)
+@mixin ds-prop($prop, $value, $breakpoints: $ds-breakpoints) {
+  @if meta.type-of($value) != "map" {
+    #{$prop}: $value;
+  } @else {
+    $prev: null;
+    $has-prev: false;
+
+    @if map.has-key($value, base) {
+      $base: map.get($value, base);
+      #{$prop}: $base;
+      $prev: $base;
+      $has-prev: true;
+    }
+
+    @each $bp, $min in $breakpoints {
+      @if map.has-key($value, $bp) {
+        $curr: map.get($value, $bp);
+        @if (not $has-prev) or ($curr != $prev) {
+          @media (min-width: $min) {
+            #{$prop}: $curr;
+          }
+          $prev: $curr;
+          $has-prev: true;
+        }
+      }
+    }
+  }
+}
+
+// Apply multiple properties and group media queries by breakpoint.
+//
+// Example:
+// @include ds-props((
+//   gap: sem-number(gap, 12),
+//   padding: sem-number(padding, 16)
+// ));
+@mixin ds-props($props, $breakpoints: $ds-breakpoints) {
+  @if meta.type-of($props) != "map" {
+    @error "ds-props() expects a map of prop -> value";
+  }
+
+  // Emit base declarations and seed previous values.
+  $prev-values: ();
+
+  @each $prop, $value in $props {
+    @if meta.type-of($value) != "map" {
+      #{$prop}: $value;
+      $prev-values: map.set($prev-values, $prop, $value);
+    } @else if map.has-key($value, base) {
+      $base: map.get($value, base);
+      #{$prop}: $base;
+      $prev-values: map.set($prev-values, $prop, $base);
+    }
+  }
+
+  // Emit breakpoint declarations grouped by @media.
+  @each $bp, $min in $breakpoints {
+    $block: ();
+
+    @each $prop, $value in $props {
+      @if meta.type-of($value) == "map" and map.has-key($value, $bp) {
+        $curr: map.get($value, $bp);
+        $has-prev: map.has-key($prev-values, $prop);
+        $prev: null;
+        @if $has-prev {
+          $prev: map.get($prev-values, $prop);
+        }
+
+        @if (not $has-prev) or ($curr != $prev) {
+          $block: map.set($block, $prop, $curr);
+          $prev-values: map.set($prev-values, $prop, $curr);
+        }
+      }
+    }
+
+    @if list.length(map.keys($block)) > 0 {
+      @media (min-width: $min) {
+        @each $prop, $v in $block {
+          #{$prop}: $v;
+        }
+      }
+    }
+  }
+}
+
+// Token getters
+@function sem-number($keys...) {
+  @return ds-get(tokens.$semantic-number, $keys...);
+}
+
+@function sem-typo($keys...) {
+  @return ds-get(tokens.$semantic-typography, $keys...);
+}

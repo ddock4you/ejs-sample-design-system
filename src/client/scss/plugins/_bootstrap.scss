@@ -1,0 +1,8 @@
+// Bootstrap entry (SCSS)
+// - Bootstrap source is loaded from node_modules (see package.json + sass --load-path=node_modules)
+// - Any overrides MUST go into: ../plugin-extentions/
+
+@import "../plugin-extentions/bootstrap-variables";
+@import "bootstrap/scss/bootstrap";
+@import "../plugin-extentions/bootstrap-css-vars";
+

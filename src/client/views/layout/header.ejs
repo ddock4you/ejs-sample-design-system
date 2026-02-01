@@ -1,0 +1,30 @@
+<header class="navbar navbar-expand-lg sticky-top border-bottom" style="background: color-mix(in oklab, var(--ds-surface) 72%, transparent); backdrop-filter: blur(10px);">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-baseline gap-2" href="/">
+      <span class="fw-semibold" style="font-family: var(--ds-font-mono); letter-spacing: 0.02em;"><%= appName %></span>
+      <small class="text-body-secondary d-none d-sm-inline">express + ejs + mvc + typescript</small>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#dsNavbar"
+      aria-controls="dsNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="dsNavbar">
+      <div class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/todos">Todos</a>
+        <a class="nav-link" href="/guide/icons">Icons</a>
+        <a class="nav-link" href="/guide/components">Components</a>
+        <button class="btn btn-outline-secondary btn-sm ms-lg-2" type="button" data-theme-toggle>Theme</button>
+      </div>
+    </div>
+  </div>
+</header>

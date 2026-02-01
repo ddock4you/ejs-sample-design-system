@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "note": "Override examples per component. Keys must match src/client/views/components/<name>.ejs (without .ejs).",
+    "shape": "{ [name: string]: Array<{ title: string, props: object }> }"
+  },
+  "button": [
+    {
+      "title": "Default",
+      "props": { "label": "Button" }
+    },
+    {
+      "title": "Primary",
+      "props": { "label": "Primary", "variant": "primary" }
+    },
+    {
+      "title": "Danger",
+      "props": { "label": "Danger", "variant": "danger" }
+    },
+    {
+      "title": "Ghost sm",
+      "props": { "label": "Ghost", "variant": "ghost", "size": "sm" }
+    },
+    {
+      "title": "As link",
+      "props": { "label": "Link", "href": "/todos" }
+    },
+    {
+      "title": "Confirm action",
+      "props": { "label": "Delete?", "variant": "danger", "confirm": "Are you sure?" }
+    }
+  ],
+  "badge": [
+    {
+      "title": "Default",
+      "props": { "label": "Badge" }
+    },
+    {
+      "title": "Ok",
+      "props": { "label": "done", "tone": "ok" }
+    },
+    {
+      "title": "Open",
+      "props": { "label": "open", "tone": "open" }
+    }
+  ]
+}

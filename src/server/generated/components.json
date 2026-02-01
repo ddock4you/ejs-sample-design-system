@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-02-01T12:13:19.671Z",
+  "source": "src/client/views/components/*.ejs",
+  "count": 2,
+  "components": [
+    {
+      "name": "badge",
+      "examples": [
+        {
+          "id": "badge-1",
+          "title": "Default",
+          "props": {
+            "label": "Badge"
+          },
+          "copy": "<%- include('../../components/badge.ejs', { label: 'Badge' }) %>"
+        },
+        {
+          "id": "badge-2",
+          "title": "Ok",
+          "props": {
+            "label": "done",
+            "tone": "ok"
+          },
+          "copy": "<%- include('../../components/badge.ejs', { label: 'done', tone: 'ok' }) %>"
+        },
+        {
+          "id": "badge-3",
+          "title": "Open",
+          "props": {
+            "label": "open",
+            "tone": "open"
+          },
+          "copy": "<%- include('../../components/badge.ejs', { label: 'open', tone: 'open' }) %>"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "examples": [
+        {
+          "id": "button-1",
+          "title": "Default",
+          "props": {
+            "label": "Button"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Button' }) %>"
+        },
+        {
+          "id": "button-2",
+          "title": "Primary",
+          "props": {
+            "label": "Primary",
+            "variant": "primary"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Primary', variant: 'primary' }) %>"
+        },
+        {
+          "id": "button-3",
+          "title": "Danger",
+          "props": {
+            "label": "Danger",
+            "variant": "danger"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Danger', variant: 'danger' }) %>"
+        },
+        {
+          "id": "button-4",
+          "title": "Ghost sm",
+          "props": {
+            "label": "Ghost",
+            "variant": "ghost",
+            "size": "sm"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Ghost', variant: 'ghost', size: 'sm' }) %>"
+        },
+        {
+          "id": "button-5",
+          "title": "As link",
+          "props": {
+            "label": "Link",
+            "href": "/todos"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Link', href: '/todos' }) %>"
+        },
+        {
+          "id": "button-6",
+          "title": "Confirm action",
+          "props": {
+            "label": "Delete?",
+            "variant": "danger",
+            "confirm": "Are you sure?"
+          },
+          "copy": "<%- include('../../components/button.ejs', { label: 'Delete?', variant: 'danger', confirm: 'Are you sure?' }) %>"
+        }
+      ]
+    }
+  ]
+}

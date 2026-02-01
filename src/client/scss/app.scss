@@ -1,0 +1,30 @@
+// App styles entry
+// - Compiled to: src/public/css/app.css
+
+@use "./plugins/bootstrap";
+
+@use "./abstracts/variables";
+@use "./abstracts/ds";
+
+@use "./icons/icons";
+
+@use "./base/reset";
+@use "./base/globals";
+@use "./base/theme-contrast";
+
+@use "./components/topbar";
+@use "./components/button";
+@use "./components/input";
+@use "./components/card";
+@use "./components/badge";
+@use "./components/list";
+
+@use "./pages/guide-icons";
+@use "./pages/guide-components";
+
+.ds-footer {
+  border-top: 1px solid var(--ds-line);
+  padding: 18px 0;
+  color: var(--ds-muted);
+  font-size: 12px;
+}
