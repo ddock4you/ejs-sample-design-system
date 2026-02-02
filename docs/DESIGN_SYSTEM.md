@@ -8,8 +8,7 @@
   - `src/client/tokens/tokens.json`
   - `src/client/tokens/tokens.resolved.json`
 - 토큰으로 생성된 산출물
-  - `src/client/scss/abstracts/_variables.refs.scss` (원본/참조형)
-  - `src/client/scss/abstracts/_variables.scss` (해결된 형태)
+  - `src/client/scss/abstracts/_variables.scss` (원본 참조)
   - `src/client/scss/abstracts/_responsive-maps.scss` (시맨틱 맵)
   - `src/public/css/tokens.css` (CSS 변수 + 테마 정의)
 - SCSS 소스

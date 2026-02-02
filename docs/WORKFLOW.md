@@ -69,7 +69,6 @@ pnpm tokens:scss
 
 생성 결과:
 
-- `src/client/scss/abstracts/_variables.refs.scss`
 - `src/client/scss/abstracts/_variables.scss`
 - `src/client/scss/abstracts/_responsive-maps.scss`
 - `src/public/css/tokens.css`

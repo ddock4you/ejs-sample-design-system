@@ -3,7 +3,7 @@
 Express + EJS + SCSS 기반(레거시 친화 스택)에서 **디자인 시스템을 “운영 가능한 형태”로 굴리기 위한 샘플**입니다.  
 디자인 토큰(테마/반응형 포함)을 중심으로 스타일 파이프라인을 만들고, 아이콘/컴포넌트를 **단일 소스(Source of Truth) + 자동 생성물 + 가이드 페이지** 루프로 관리합니다.
 
-### 핵심 아이디어 (BLOG_POST 요약)
+### 특징 요약
 
 - **토큰을 “코드가 소비하는 인터페이스”로 정의**: 값(px/색상)을 직접 쓰지 않고, 의미 있는 이름(토큰)만 사용합니다.
 - **테마는 CSS 변수로 런타임 전환**: `<html data-theme="light|dark">` + `tokens.css` 조합으로 즉시 반영합니다.
@@ -16,7 +16,7 @@ Express + EJS + SCSS 기반(레거시 친화 스택)에서 **디자인 시스템
 
 ### 요구 사항
 
-- **Node.js**: LTS 권장
+- **Node.js**: LTS 20 권장
 - **pnpm**: `package.json`의 `packageManager` 기준 사용
 
 ### 설치
@@ -78,7 +78,6 @@ pnpm gen
 - `pnpm tokens:scss`
   - 입력: `src/client/tokens/tokens.json` 등
   - 출력:
-    - `src/client/scss/abstracts/_variables.refs.scss`
     - `src/client/scss/abstracts/_variables.scss`
     - `src/client/scss/abstracts/_responsive-maps.scss`
     - `src/public/css/tokens.css`
